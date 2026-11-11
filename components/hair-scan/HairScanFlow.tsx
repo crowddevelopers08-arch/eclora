@@ -1,14 +1,17 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { BlobButton } from '@/components/BlobButton';
 import { SITE } from '@/lib/site';
 import { PHOTO_VIEWS, type PhotoViewId, type ScanAnswers, type ScanPhotos } from '@/lib/hairScan';
+import { saveScanResult } from '@/lib/hairScanResult';
 import { ScanQuiz } from './ScanQuiz';
 import { PhotoCapture } from './PhotoCapture';
-import { ScanResult } from './ScanResult';
 
-type Step = 'quiz' | 'photos' | 'saving' | 'result';
+type Step = 'quiz' | 'photos' | 'saving';
+
+const THANK_YOU_PATH = '/hair-scan/thank-you';
 
 /** Any link to this hash opens the scan instead of jumping. */
 const START_SELECTOR = 'a[href="#start-scan"]';
@@ -27,6 +30,7 @@ declare global {
  * Mounted once on /hair-scan; the landing page's "#start-scan" links open it.
  */
 export function HairScanFlow() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>('quiz');
   const [answers, setAnswers] = useState<ScanAnswers>({});
@@ -42,11 +46,17 @@ export function HairScanFlow() {
     setSaveError(null);
   }, []);
 
-  const close = useCallback(() => {
-    setOpen(false);
-    // Clear a finished scan so the next open starts fresh; keep a half-done one.
-    if (step === 'result') reset();
-  }, [step, reset]);
+  const close = useCallback(() => setOpen(false), []);
+
+  /* Prefetch the thank-you page so the hand-off after saving is instant. */
+  useEffect(() => {
+    router.prefetch(THANK_YOU_PATH);
+  }, [router]);
+
+  /* Arriving with #start-scan in the URL (e.g. "Start a new scan" on the thank-you page) opens the scan. */
+  useEffect(() => {
+    if (window.location.hash === '#start-scan') setOpen(true);
+  }, []);
 
   /* Intercept "#start-scan" clicks anywhere on the page. */
   useEffect(() => {
@@ -106,7 +116,9 @@ export function HairScanFlow() {
       window.dataLayer.push({ event: 'hair_scan_submit', hair_concern: answers.concern });
       window.gtag?.('event', 'conversion', { send_to: 'AW-18275005989/-JliCMHgn_EcEKXsmYpE' });
 
-      setStep('result');
+      saveScanResult({ answers, photos: finalPhotos });
+      // Keep the saving screen up until the thank-you page replaces this one.
+      router.push(THANK_YOU_PATH);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     }
@@ -218,10 +230,6 @@ export function HairScanFlow() {
             </>
           )}
         </div>
-      )}
-
-      {step === 'result' && (
-        <ScanResult answers={answers} photos={photos} onRestart={reset} onClose={close} />
       )}
     </div>
   );
