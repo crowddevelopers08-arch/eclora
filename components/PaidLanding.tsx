@@ -18,6 +18,7 @@ import {
 } from 'react-icons/fa6';
 import { AnimateOnScroll } from '@/components/AnimateOnScroll';
 import { BlobButton } from '@/components/BlobButton';
+import { LegalLinks } from '@/components/LegalPage';
 import { PaymentBadges } from '@/components/paid/PaymentBadges';
 import { TreatmentCarousel, type Treatment } from '@/components/paid/TreatmentCarousel';
 import { VideoFrame, type VideoSource } from '@/components/paid/VideoFrame';
@@ -405,9 +406,7 @@ export function PaidFooter({ withMobileBar = true }: { withMobileBar?: boolean }
           <p className="font-body text-[14px] text-[#E3CC9D]/50">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
-          <a href="/privacy-policy" className="font-label text-[13px] font-semibold uppercase tracking-[0.14em] text-[#E3CC9D]/50 hover:text-[#E3CC9D]">
-            Privacy Policy
-          </a>
+          <LegalLinks className="text-[#E3CC9D]/50 hover:text-[#E3CC9D]" />
         </div>
       </div>
     </footer>

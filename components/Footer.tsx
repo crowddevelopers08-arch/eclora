@@ -1,5 +1,6 @@
 import { AnimateOnScroll } from '@/components/AnimateOnScroll';
 import { BlobButton } from '@/components/BlobButton';
+import { LegalLinks } from '@/components/LegalPage';
 import { SITE } from '@/lib/site';
 
 const treatments = [
@@ -162,12 +163,7 @@ export function Footer() {
           <p className="font-body text-[15px] text-[#E3CC9D]/50">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
-          <a
-            className="font-label text-[14px] font-semibold uppercase tracking-[0.14em] text-[#E3CC9D]/50 transition-colors hover:text-[#E3CC9D]"
-            href="/privacy-policy"
-          >
-            Privacy Policy
-          </a>
+          <LegalLinks className="text-[#E3CC9D]/50 hover:text-[#E3CC9D]" />
         </div>
       </div>
     </footer>
