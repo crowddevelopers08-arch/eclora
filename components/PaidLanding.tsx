@@ -98,7 +98,7 @@ const TREATMENTS: Treatment[] = [
     name: 'Micro Needling',
     icon: <FaHandSparkles />,
     image: '/paid/micro-needling.jpg',
-    imagePosition: 'center 78%',
+    imagePosition: '55% center',
     heading: 'Support Better-Looking Skin Texture',
     intro: [
       "Microneedling is an aesthetic treatment that uses controlled micro-injuries to support the skin's natural renewal process.",
@@ -120,7 +120,7 @@ const TREATMENTS: Treatment[] = [
     name: 'IV Drips',
     icon: <FaDroplet />,
     image: '/paid/iv-drips.jpg',
-    imagePosition: 'center 45%',
+    imagePosition: '42% center',
     heading: 'Personalised IV Wellness Support',
     intro: ['IV drips can be considered based on individual requirements and professional assessment.'],
     listLabel: 'Depending on suitability, options may focus on',
@@ -203,7 +203,7 @@ function Hero() {
       </div>
 
       <div className={`${container} relative text-center`}>
-        <h1 className="hero-anim-title mx-auto max-w-[900px] font-heading text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#1E2115] sm:text-[42px] lg:text-[52px]">
+        <h1 className="hero-anim-title mx-auto max-w-[1000px] font-heading text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#1E2115] sm:text-[42px] lg:text-[52px]">
           Before you spend thousands on treatments and skincare,{' '}
           <span className="text-[#4E5426]">watch this video first.</span>
         </h1>

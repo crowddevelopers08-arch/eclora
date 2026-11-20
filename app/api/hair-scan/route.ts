@@ -5,6 +5,7 @@ export const maxDuration = 30;
 import { NextRequest, NextResponse } from 'next/server';
 import { sendToTeleCRM } from '@/lib/telecrm';
 import { prisma } from '@/lib/prisma';
+import { postToGoogleSheet, sheetTimestamp } from '@/lib/googleSheets';
 import {
   MAX_PHOTO_DATA_URL_LENGTH,
   PHOTO_VIEWS,
@@ -94,8 +95,8 @@ export async function POST(req: NextRequest) {
   const genderLabel = optionLabel('gender', answers.gender);
   const phone = cleanPhone(lead.phone);
 
-  /* Database is saved above; the lead is then pushed to TeleCRM (no Google Sheet). */
-  const [crmResult] = await Promise.allSettled([
+  /* Database is saved above; the lead then goes to TeleCRM and the "Hair Scan Leads" sheet tab. */
+  const [crmResult, sheetResult] = await Promise.allSettled([
     sendToTeleCRM({
       name: lead.name,
       phone: lead.phone,
@@ -116,7 +117,26 @@ export async function POST(req: NextRequest) {
         `Details: Form Name: ${TELECRM_PAGE} | Source: ${SOURCE} | Name: ${lead.name.trim()} | Phone: ${phone} | Concern: ${concernLabel} | Stage: ${stageLabel} | Age: ${ageLabel} | Gender: ${genderLabel}`,
       ],
     }),
+    // Apps Script saves the photos to Drive and links them in the row.
+    postToGoogleSheet({
+      type: 'hairscan',
+      timestamp: sheetTimestamp(),
+      name: lead.name.trim(),
+      phone,
+      age: ageLabel,
+      gender: genderLabel,
+      concern: concernLabel,
+      stage: stageLabel,
+      lifestyle: '',
+      source: pageUrl || SOURCE,
+      photos,
+    }),
   ]);
+
+  if (sheetResult.status === 'rejected') {
+    const r = sheetResult.reason;
+    console.error('[Hair scan → Google Sheet] Error:', r instanceof Error ? r.message : r);
+  }
 
   const crmOk = crmResult.status === 'fulfilled';
   if (!crmOk) {
@@ -132,7 +152,8 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  if (!dbOk && !crmOk) {
+  const sheetOk = sheetResult.status === 'fulfilled';
+  if (!dbOk && !crmOk && !sheetOk) {
     return NextResponse.json(
       { error: 'We couldn’t save your scan right now. Please try again in a moment.' },
       { status: 502 }
@@ -144,6 +165,7 @@ export async function POST(req: NextRequest) {
       success: true,
       db: dbOk ? 'ok' : 'failed',
       crm: crmOk ? 'ok' : 'failed',
+      sheet: sheetOk ? 'ok' : 'failed',
       photos: photos.length,
     },
     { status: 201 }

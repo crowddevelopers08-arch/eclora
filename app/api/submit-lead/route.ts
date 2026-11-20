@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { sendToTeleCRM } from '@/lib/telecrm';
+import { postToGoogleSheet, sheetTimestamp, tenDigitPhone } from '@/lib/googleSheets';
 
 interface LeadInput {
   name: string;
@@ -31,10 +32,13 @@ const DEFAULT_ROUTE: LeadRouteConfig = {
   treatmentType: 'Aesthetic Treatments',
 };
 
-/** Paid funnel (/skin-hair-consultation/checkout): TeleCRM only, no Google Sheet. */
+/**
+ * Paid funnel (/skin-hair-consultation/checkout): TeleCRM plus its own sheet
+ * tab. The row starts as "Pending" and the Razorpay webhook marks it Paid/Failed.
+ */
 const PAID_LP_ROUTE: LeadRouteConfig = {
   source: 'Eclora Paid LP – Skin & Hair Consultation',
-  sheetTab: '',
+  sheetTab: 'Skin & Hair Consultation Leads',
   telecrmPageName: DEFAULT_ROUTE.telecrmPageName,
   treatmentType: 'Skin & Hair Consultation',
 };
@@ -53,32 +57,19 @@ function isValidEmail(raw: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
 }
 
-async function appendToGoogleSheet(data: LeadInput) {
-  const endpoint = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-  if (!endpoint) throw new Error('GOOGLE_SHEETS_WEBHOOK_URL is not set');
-
-  const payload = {
-    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+function appendToGoogleSheet(data: LeadInput, isPaidFunnel: boolean) {
+  return postToGoogleSheet({
+    // 'paidlead' -> "Skin & Hair Consultation Leads" tab; no type -> "Eclora Leads".
+    ...(isPaidFunnel ? { type: 'paidlead' } : {}),
+    timestamp: sheetTimestamp(),
     name: data.name.trim(),
     email: data.email?.trim() || '',
-    phone: data.phone.replace(/[\s\-()]/g, '').replace(/^\+91/, ''),
+    phone: tenDigitPhone(data.phone),
     location: data.location?.trim() || 'Not specified',
     treatment: data.healthGoal?.trim() || 'Not specified',
     source: data.pageUrl || data.source || DEFAULT_ROUTE.source,
     sheetTab: data.sheetTab || DEFAULT_ROUTE.sheetTab,
-  };
-
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    cache: 'no-store',
   });
-
-  const text = await res.text();
-  if (!res.ok) throw new Error(text || `Google Sheets responded with ${res.status}`);
-  try { return text ? JSON.parse(text) : { success: true }; }
-  catch { return { success: true }; }
 }
 
 function sendLeadToTeleCRM(data: LeadInput) {
@@ -161,7 +152,7 @@ export async function POST(req: NextRequest) {
   };
 
   const [sheetResult, crmResult] = await Promise.allSettled([
-    isPaidFunnel ? Promise.resolve(null) : appendToGoogleSheet(leadData),
+    appendToGoogleSheet(leadData, isPaidFunnel),
     sendLeadToTeleCRM(leadData),
   ]);
 
@@ -175,7 +166,7 @@ export async function POST(req: NextRequest) {
   return NextResponse.json(
     {
       success: true,
-      sheet: isPaidFunnel ? 'skipped' : sheetResult.status === 'fulfilled' ? 'ok' : 'failed',
+      sheet: sheetResult.status === 'fulfilled' ? 'ok' : 'failed',
       crm: crmResult.status === 'fulfilled' ? 'ok' : 'failed',
       route: routeConfig.sheetTab,
       timestamp: new Date().toISOString(),

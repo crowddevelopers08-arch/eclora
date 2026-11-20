@@ -4,12 +4,13 @@ export const dynamic = 'force-dynamic';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { sendToTeleCRM } from '@/lib/telecrm';
+import { postToGoogleSheet, sheetTimestamp, tenDigitPhone } from '@/lib/googleSheets';
 
 // Razorpay calls this endpoint server-to-server after a payment settles. It is
 // the reliable half of the flow: the browser callback in CheckoutForm can be
 // lost if the visitor closes the tab mid-payment, but this still fires, so a
-// paid (or failed) consultation always reaches TeleCRM. No Google Sheet — the
-// paid funnel is TeleCRM only.
+// paid (or failed) consultation always reaches TeleCRM, and the lead's row in
+// the "Skin & Hair Consultation Leads" sheet tab is marked Paid / Failed.
 
 interface RazorpayPayment {
   id: string;
@@ -63,6 +64,25 @@ function sendPaymentToTeleCRM(payment: RazorpayPayment, event: string) {
   });
 }
 
+/** Updates the lead's row in the consultation tab (matched by payment ID, then phone). */
+function sendPaymentToSheet(payment: RazorpayPayment, event: string) {
+  const notes = payment.notes ?? {};
+  return postToGoogleSheet({
+    type: 'payment',
+    timestamp: sheetTimestamp(),
+    paymentStatus: event === 'payment.captured' ? 'Paid' : 'Failed',
+    amount: `${payment.currency} ${rupees(payment.amount)}`,
+    paymentId: payment.id,
+    orderId: payment.order_id,
+    method: payment.method || '',
+    name: notes.name?.trim() || '',
+    phone: tenDigitPhone(notes.phone || payment.contact || ''),
+    email: payment.email || notes.email || '',
+    treatment: notes.concern || '',
+    source: notes.source || 'skin-hair-consultation/checkout',
+  });
+}
+
 export async function POST(req: NextRequest) {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!secret) {
@@ -102,15 +122,27 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ received: true, ignored: 'no payment entity' }, { status: 200 });
   }
 
-  let crm: 'ok' | 'failed' = 'ok';
-  try {
-    await sendPaymentToTeleCRM(payment, event);
-  } catch (err) {
-    crm = 'failed';
-    console.error('[Razorpay webhook TeleCRM] Error:', err instanceof Error ? err.message : err);
+  const [crmResult, sheetResult] = await Promise.allSettled([
+    sendPaymentToTeleCRM(payment, event),
+    sendPaymentToSheet(payment, event),
+  ]);
+  if (crmResult.status === 'rejected') {
+    console.error('[Razorpay webhook TeleCRM] Error:', crmResult.reason?.message ?? crmResult.reason);
+  }
+  if (sheetResult.status === 'rejected') {
+    console.error('[Razorpay webhook Sheet] Error:', sheetResult.reason?.message ?? sheetResult.reason);
   }
 
   // Always 200 on a verified event. Returning an error would make Razorpay
   // retry and duplicate a lead that did go through.
-  return NextResponse.json({ received: true, event, paymentId: payment.id, crm }, { status: 200 });
+  return NextResponse.json(
+    {
+      received: true,
+      event,
+      paymentId: payment.id,
+      crm: crmResult.status === 'fulfilled' ? 'ok' : 'failed',
+      sheet: sheetResult.status === 'fulfilled' ? 'ok' : 'failed',
+    },
+    { status: 200 }
+  );
 }

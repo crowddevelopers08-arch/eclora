@@ -11,7 +11,7 @@ import { SITE } from '@/lib/site';
 /**
  * Checkout form for the paid funnel.
  *
- * 1. Save the lead (TeleCRM only, via /api/submit-lead) so no enquiry
+ * 1. Save the lead (TeleCRM + sheet tab, via /api/submit-lead) so no enquiry
  *    is lost if the visitor abandons payment.
  * 2. Create a Razorpay order server-side and open the Razorpay Checkout popup.
  * 3. Verify the payment signature server-side; only then go to
@@ -161,7 +161,7 @@ export function CheckoutForm({ price, paymentEnabled }: { price: number | null; 
             email: email.trim(),
             healthGoal: concern,
             pageUrl: window.location.href,
-            funnel: 'paid-lp', // TeleCRM only — no Google Sheet
+            funnel: 'paid-lp', // TeleCRM + "Skin & Hair Consultation Leads" sheet tab
           }),
         });
         const data = await res.json().catch(() => ({}));
