@@ -44,11 +44,30 @@ export const TOTAL_VALUE = OFFER_ITEMS.reduce((sum, item) => sum + item.value, 0
 
 export const SAVINGS = OFFER_PRICE !== null ? TOTAL_VALUE - OFFER_PRICE : null;
 
+const CLOUDINARY_VIDEO = 'https://res.cloudinary.com/liu8jcpl/video/upload';
+
+/** Cloudinary video + an auto-generated poster frame (1s in, sized for the 9:16 card). */
+export const cloudinaryVideo = (title: string, path: string): VideoSource => ({
+  title,
+  videoUrl: `${CLOUDINARY_VIDEO}/${path}.mp4`,
+  poster: `${CLOUDINARY_VIDEO}/so_1,w_540,c_limit,q_auto,f_jpg/${path}.jpg`,
+});
+
+/** Hero stacked carousel on /skin-hair-consultation (components/paid/VideoStack.tsx). */
+export const HERO_VIDEOS: VideoSource[] = [
+  cloudinaryVideo('Pigmentation treatment', 'v1795174934/PIGMENTATION_1'),
+  cloudinaryVideo('Microneedling for acne', 'v1795174931/microneedling_for_acne_1'),
+  cloudinaryVideo('Skin booster', 'v1795174929/skin_booster_1'),
+];
+
 export const CLIENT_VIDEOS: VideoSource[] = [
-  { title: 'Client story 1', youtubeId: '', videoUrl: '' },
-  { title: 'Client story 2', youtubeId: '', videoUrl: '' },
-  { title: 'Client story 3', youtubeId: '', videoUrl: '' },
-  { title: 'Client story 4', youtubeId: '', videoUrl: '' },
+  cloudinaryVideo('Client story 1', 'v1795173482/IMG_9686_1_1'),
+  cloudinaryVideo('Client story 2', 'v1795173429/IMG_5153_1_1'),
+  cloudinaryVideo('Client story 3', 'v1795173402/YSM_64'),
+  cloudinaryVideo(
+    'Client story 4',
+    'v1795173299/Taking_myself_out_of_the_chaos_one_self-care_day_at_a_time_eclora_aesthetics_..Self_care_Me'
+  ),
 ];
 
 export const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;

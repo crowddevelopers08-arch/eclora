@@ -16,10 +16,13 @@ export function VideoFrame({
   video,
   aspect = 'aspect-video',
   className = '',
+  showTitle = true,
 }: {
   video: VideoSource;
   aspect?: string;
   className?: string;
+  /** Visible caption at the bottom of the poster. The title still labels the play button either way. */
+  showTitle?: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
   const hasSource = Boolean(video.youtubeId || video.videoUrl);
@@ -64,9 +67,11 @@ export function VideoFrame({
             </span>
           </button>
 
-          <p className="pointer-events-none absolute inset-x-0 bottom-0 p-4 font-body text-[14px] font-semibold text-white">
-            {video.title}
-          </p>
+          {showTitle && (
+            <p className="pointer-events-none absolute inset-x-0 bottom-0 p-4 font-body text-[14px] font-semibold text-white">
+              {video.title}
+            </p>
+          )}
         </>
       )}
 

@@ -21,10 +21,12 @@ import { BlobButton } from '@/components/BlobButton';
 import { LegalLinks } from '@/components/LegalPage';
 import { PaymentBadges } from '@/components/paid/PaymentBadges';
 import { TreatmentCarousel, type Treatment } from '@/components/paid/TreatmentCarousel';
-import { VideoFrame, type VideoSource } from '@/components/paid/VideoFrame';
+import { VideoFrame } from '@/components/paid/VideoFrame';
+import { VideoStack } from '@/components/paid/VideoStack';
 import {
   CHECKOUT_HREF,
   CLIENT_VIDEOS,
+  HERO_VIDEOS,
   OFFER_ITEMS,
   OFFER_PRICE,
   PAYMENT_ENABLED,
@@ -43,11 +45,7 @@ import { SITE } from '@/lib/site';
  * client videos live in lib/paidOffer.ts so both pages stay in step.
  */
 
-/* ----------------------------------------------------------------- Content
- * TODO before launch: HERO_VIDEO needs a YouTube id or MP4 URL.
- */
-
-const HERO_VIDEO: VideoSource = { title: 'Watch this before you begin', youtubeId: '', videoUrl: '' };
+/* ----------------------------------------------------------------- Content */
 
 const REASONS: { title: string; desc: string; icon: IconType }[] = [
   { title: 'Personalised Approach', desc: 'Treatment recommendations based on your individual concerns.', icon: FaUserCheck },
@@ -212,8 +210,8 @@ function Hero() {
           treatment options based on your individual needs.
         </p>
 
-        <div className="hero-anim-video mx-auto mt-8 max-w-[860px] shadow-[0_30px_80px_-30px_rgba(78,84,38,0.5)]">
-          <VideoFrame video={HERO_VIDEO} />
+        <div className="hero-anim-video mx-auto mt-8 md:mt-10">
+          <VideoStack videos={HERO_VIDEOS} />
         </div>
 
         <p className="mx-auto mt-7 max-w-[680px] font-body text-[16px] leading-[1.75] text-[#5F6352] md:text-[17px]">
@@ -255,7 +253,7 @@ export function ClientStories({ ctaHref = CHECKOUT_HREF }: { ctaHref?: string })
         <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:mt-10 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {CLIENT_VIDEOS.map((video, i) => (
             <AnimateOnScroll key={video.title} delay={i * 90} className="w-[72%] flex-shrink-0 snap-center sm:w-[45%] md:w-auto">
-              <VideoFrame video={video} aspect="aspect-[9/16]" />
+              <VideoFrame video={video} aspect="aspect-[9/16]" showTitle={false} />
             </AnimateOnScroll>
           ))}
         </div>
