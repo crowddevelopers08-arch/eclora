@@ -1,0 +1,112 @@
+.services-submit {
+  --primary: #e3cc9d;
+  --radius: 999px;
+  align-items: center;
+  background: #4e5426;
+  border: 0;
+  border-radius: var(--radius);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font: 600 15px/1.2 inherit;
+  justify-content: center;
+  min-height: 50px;
+  overflow: hidden;
+  padding: 0 21px;
+  position: relative;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 30%);
+  transition: transform .3s ease;
+}
+
+.services-submit:hover { transform: scale(1.02); }
+.services-submit:active { transform: scale(1); }
+.services-submit:disabled { cursor: default; opacity: .65; }
+.services-submit:disabled:hover { transform: none; }
+
+.services-submit::after {
+  background: #4e5426;
+  border: 2.5px solid transparent;
+  border-radius: var(--radius);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transition: transform .4s ease;
+  z-index: 0;
+}
+
+.services-submit:hover::after { transform: scale(1.05, 1.12); }
+
+.services-submit__outline {
+  border-radius: inherit;
+  inset: -2px -3.5px;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  transition: opacity .4s ease;
+  z-index: 1;
+}
+
+.services-submit__outline::before {
+  animation: services-submit-spin 2s linear infinite paused;
+  background: conic-gradient(from 180deg, transparent 60%, #fff 80%, transparent 100%);
+  content: "";
+  inset: -100%;
+  position: absolute;
+}
+
+.services-submit:hover .services-submit__outline { opacity: 1; }
+.services-submit:hover .services-submit__outline::before { animation-play-state: running; }
+
+.services-submit__state {
+  align-items: center;
+  display: flex;
+  padding-left: 21px;
+  position: relative;
+  z-index: 2;
+}
+
+.services-submit__icon {
+  align-items: center;
+  display: flex;
+  inset: 0 auto 0 0;
+  justify-content: center;
+  margin: auto;
+  position: absolute;
+  transform: scale(1.1);
+  transition: transform .3s ease;
+}
+
+.services-submit__icon svg { height: 1em; overflow: visible; width: 1em; }
+.services-submit:hover .services-submit__icon { transform: rotate(45deg) scale(1.1); }
+
+.services-submit__label { display: inline-flex; }
+
+.services-submit__letter {
+  animation: services-submit-slide-down .8s ease forwards;
+  display: block;
+  opacity: 0;
+}
+
+.services-submit:hover .services-submit__letter {
+  animation: services-submit-wave .5s ease forwards;
+}
+
+@keyframes services-submit-spin { to { transform: rotate(360deg); } }
+
+@keyframes services-submit-land {
+  from { filter: blur(3px); opacity: 0; transform: translate(-60px, 30px) rotate(-50deg) scale(2); }
+  to { filter: blur(0); opacity: 1; transform: translate(0) rotate(0); }
+}
+
+@keyframes services-submit-wave {
+  30% { opacity: 1; transform: translateY(4px); }
+  50% { color: var(--primary); opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes services-submit-slide-down {
+  0% { color: var(--primary); filter: blur(5px); opacity: 0; transform: translate(5px, -20px) rotate(-90deg); }
+  30% { filter: blur(0); opacity: 1; transform: translateY(4px); }
+  50% { opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

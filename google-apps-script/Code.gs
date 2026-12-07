@@ -27,6 +27,10 @@
               unpaid row with the same phone). If no row is found (form save
               was lost) a new row is added so no payment is ever missed.
 
+   5. "LHR Treatments"  <- /treatment services form
+        { type: 'lhrlead', timestamp, name, phone, treatment, formName,
+          source, pageUrl }
+
    Rows are written by header name instead of fixed column position so a
    tab can tolerate extra manual columns without breaking submissions.
 
@@ -69,6 +73,12 @@ var CONSULT_HEADER_COLOR = '#6B4F2A';
 var CONSULT_HEADERS = ['Timestamp', 'Name', 'Email', 'Phone', 'Treatment Concern', 'Payment Status', 'Amount', 'Payment ID', 'Order ID', 'Payment Method', 'Payment Updated At', 'Source', 'Status'];
 var CONSULT_WIDTHS = [170, 170, 220, 130, 200, 130, 120, 200, 200, 130, 180, 280, 160];
 var CONSULT_PAY_COLORS = { 'Paid': '#d9ead3', 'Failed': '#f4cccc', 'Pending': '#fff2cc' };
+
+/* ---------- LHR treatments (/treatment) ---------- */
+var LHR_TAB = 'LHR Treatments';
+var LHR_HEADER_COLOR = '#4E5426';
+var LHR_HEADERS = ['Timestamp', 'Name', 'Phone', 'Treatment Concern', 'Form Name', 'Source', 'Page URL', 'Status'];
+var LHR_WIDTHS = [170, 170, 130, 220, 150, 180, 360, 130];
 
 /**
  * Comma-separated addresses that get an email for every new feedback entry,
@@ -141,6 +151,12 @@ function doPost(e) {
       return _json({ success: true, tab: CONSULT_TAB, row: plRow });
     }
 
+    if (data.type === 'lhrlead') {
+      var lhrRow = appendLhrLead(getOrCreateLhrSheet(ss), data, ts);
+      SpreadsheetApp.flush();
+      return _json({ success: true, tab: LHR_TAB, row: lhrRow });
+    }
+
     if (data.type === 'payment') {
       var payResult = updateConsultPayment(getOrCreateConsultSheet(ss), data, ts);
       SpreadsheetApp.flush();
@@ -183,6 +199,9 @@ function setupSheets() {
   Logger.log((ss.getSheetByName(CONSULT_TAB) ? 'OK: ' : 'Created: ') + CONSULT_TAB);
   getOrCreateConsultSheet(ss);
 
+  Logger.log((ss.getSheetByName(LHR_TAB) ? 'OK: ' : 'Created: ') + LHR_TAB);
+  getOrCreateLhrSheet(ss);
+
   Logger.log('setupSheets complete.');
 }
 
@@ -207,6 +226,19 @@ function testLead() {
     location: 'Gurugram',
     treatment: 'TEST ROW - safe to delete',
     source: 'Apps Script testLead()'
+  }) } });
+  Logger.log(res.getContent());
+}
+
+function testLhrLead() {
+  var res = doPost({ postData: { contents: JSON.stringify({
+    type: 'lhrlead',
+    name: 'Test LHR Lead',
+    phone: '9876543210',
+    treatment: 'Laser Hair Reduction',
+    formName: 'lhr leads',
+    source: 'lhr treatments',
+    pageUrl: 'https://example.com/treatment'
   }) } });
   Logger.log(res.getContent());
 }
@@ -502,6 +534,43 @@ function appendLeadRow(sheet, data, ts) {
 
   styleRow(sheet, result.row, result.headers.length);
   _centerColumns(sheet, result.headers, result.row, ['Phone']);
+  return result.row;
+}
+
+/* ============================================================
+   LHR TREATMENTS
+   ============================================================ */
+
+function getOrCreateLhrSheet(ss) {
+  var sheet = ss.getSheetByName(LHR_TAB);
+  if (sheet) return sheet;
+
+  sheet = ss.insertSheet(LHR_TAB);
+  _initSheet(sheet, LHR_HEADERS, LHR_WIDTHS, LHR_HEADER_COLOR);
+
+  var statusCol = LHR_HEADERS.indexOf('Status') + 1;
+  var rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['New', 'Contacted', 'Consultation Booked', 'Completed', 'Not Interested'], true)
+    .setAllowInvalid(false)
+    .build();
+  sheet.getRange(2, statusCol, sheet.getMaxRows() - 1, 1).setDataValidation(rule);
+  return sheet;
+}
+
+function appendLhrLead(sheet, data, ts) {
+  var result = _appendByHeaders(sheet, {
+    'Timestamp': ts,
+    'Name': data.name,
+    'Phone': data.phone,
+    'Treatment Concern': data.treatment,
+    'Form Name': data.formName || 'lhr leads',
+    'Source': data.source || 'lhr treatments',
+    'Page URL': data.pageUrl || '',
+    'Status': 'New'
+  }, LHR_HEADERS, LHR_HEADER_COLOR, { textColumns: ['Phone'] });
+
+  styleRow(sheet, result.row, result.headers.length);
+  _centerColumns(sheet, result.headers, result.row, ['Phone', 'Status']);
   return result.row;
 }
 

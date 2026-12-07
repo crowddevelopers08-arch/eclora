@@ -14,20 +14,25 @@ interface LeadInput {
   source?: string;
   pageUrl?: string;
   sheetTab?: string;
+  formName?: string;
   telecrmPageName?: string;
   treatmentType?: string;
+  sheetType?: 'paidlead' | 'lhrlead';
 }
 
 type LeadRouteConfig = {
   source: string;
   sheetTab: string;
+  formName: string;
   telecrmPageName: string;
   treatmentType: string;
+  sheetType?: 'paidlead' | 'lhrlead';
 };
 
 const DEFAULT_ROUTE: LeadRouteConfig = {
   source: 'Eclora Aesthetics LP',
   sheetTab: 'Eclora Leads',
+  formName: 'eclora leads',
   telecrmPageName: 'eclora-aesthetics-website',
   treatmentType: 'Aesthetic Treatments',
 };
@@ -39,8 +44,19 @@ const DEFAULT_ROUTE: LeadRouteConfig = {
 const PAID_LP_ROUTE: LeadRouteConfig = {
   source: 'Eclora Paid LP – Skin & Hair Consultation',
   sheetTab: 'Skin & Hair Consultation Leads',
+  formName: 'paid consultation leads',
   telecrmPageName: DEFAULT_ROUTE.telecrmPageName,
   treatmentType: 'Skin & Hair Consultation',
+  sheetType: 'paidlead',
+};
+
+const LHR_TREATMENTS_ROUTE: LeadRouteConfig = {
+  source: 'lhr treatments',
+  sheetTab: 'LHR Treatments',
+  formName: 'lhr leads',
+  telecrmPageName: 'lhr leads',
+  treatmentType: 'LHR Treatments',
+  sheetType: 'lhrlead',
 };
 
 function isValidIndianPhone(raw: string) {
@@ -57,17 +73,22 @@ function isValidEmail(raw: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
 }
 
-function appendToGoogleSheet(data: LeadInput, isPaidFunnel: boolean) {
+function appendToGoogleSheet(data: LeadInput) {
   return postToGoogleSheet({
-    // 'paidlead' -> "Skin & Hair Consultation Leads" tab; no type -> "Eclora Leads".
-    ...(isPaidFunnel ? { type: 'paidlead' } : {}),
+    ...(data.sheetType ? { type: data.sheetType } : {}),
     timestamp: sheetTimestamp(),
     name: data.name.trim(),
     email: data.email?.trim() || '',
     phone: tenDigitPhone(data.phone),
     location: data.location?.trim() || 'Not specified',
     treatment: data.healthGoal?.trim() || 'Not specified',
-    source: data.pageUrl || data.source || DEFAULT_ROUTE.source,
+    // Preserve existing funnels' URL-as-source behavior. The LHR tab has a
+    // dedicated Page URL column, so its Source stays the requested label.
+    source: data.sheetType === 'lhrlead'
+      ? data.source || DEFAULT_ROUTE.source
+      : data.pageUrl || data.source || DEFAULT_ROUTE.source,
+    pageUrl: data.pageUrl || '',
+    formName: data.formName || '',
     sheetTab: data.sheetTab || DEFAULT_ROUTE.sheetTab,
   });
 }
@@ -85,6 +106,7 @@ function sendLeadToTeleCRM(data: LeadInput) {
     pageName: data.telecrmPageName || DEFAULT_ROUTE.telecrmPageName,
     notes: [
       `Lead Source: ${data.source || DEFAULT_ROUTE.source}`,
+      ...(data.sheetType === 'lhrlead' ? [`Form Name: ${data.formName || 'lhr leads'}`] : []),
       `Live URL: ${pageUrl}`,
       `Treatment Type: ${data.treatmentType || DEFAULT_ROUTE.treatmentType}`,
       `Treatment Concern: ${concern || 'Not specified'}`,
@@ -112,6 +134,7 @@ export async function POST(req: NextRequest) {
   } = body;
 
   const isPaidFunnel = funnel === 'paid-lp';
+  const isLhrTreatmentsFunnel = funnel === 'lhr-treatments';
 
   if (!name.trim()) {
     return NextResponse.json({ error: 'Please enter your name.' }, { status: 400 });
@@ -136,7 +159,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   }
 
-  const routeConfig: LeadRouteConfig = isPaidFunnel ? PAID_LP_ROUTE : DEFAULT_ROUTE;
+  const routeConfig: LeadRouteConfig = isPaidFunnel
+    ? PAID_LP_ROUTE
+    : isLhrTreatmentsFunnel
+      ? LHR_TREATMENTS_ROUTE
+      : DEFAULT_ROUTE;
 
   const leadData: LeadInput = {
     name,
@@ -147,12 +174,14 @@ export async function POST(req: NextRequest) {
     source: routeConfig.source,
     pageUrl: pageUrl.trim() || routeConfig.source,
     sheetTab: routeConfig.sheetTab,
+    formName: routeConfig.formName,
     telecrmPageName: routeConfig.telecrmPageName,
     treatmentType: routeConfig.treatmentType,
+    sheetType: routeConfig.sheetType,
   };
 
   const [sheetResult, crmResult] = await Promise.allSettled([
-    appendToGoogleSheet(leadData, isPaidFunnel),
+    appendToGoogleSheet(leadData),
     sendLeadToTeleCRM(leadData),
   ]);
 

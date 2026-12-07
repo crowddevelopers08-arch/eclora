@@ -1,0 +1,137 @@
+/* Animated CTA — adapted from btn-1 (letter-reveal on hover) */
+
+.cta-animated,
+.cta-animated *,
+.cta-animated::after,
+.cta-animated::before {
+  box-sizing: border-box;
+}
+
+.cta-animated {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  appearance: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  border: none;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 12px 28px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  /* Primary: sand bg revealed on hover, green face by default */
+  background-color: #E3CC9D;
+  color: #4E5426;
+  box-shadow: 0 8px 20px rgba(78, 84, 38, 0.22);
+}
+
+.cta-animated:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(78, 84, 38, 0.32);
+}
+
+.cta-animated:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.cta-animated:disabled:hover {
+  transform: none;
+  box-shadow: 0 8px 20px rgba(78, 84, 38, 0.22);
+}
+
+/* ---- Overlay face (visible by default, slides away on hover) ---- */
+
+.cta-animated .cta-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  transition: transform 0.4s cubic-bezier(0.87, 0, 0.13, 1);
+  background-color: #4E5426;
+  color: #fff;
+}
+
+.cta-animated:hover .cta-face {
+  transform: translateY(100%);
+}
+
+.cta-animated:disabled:hover .cta-face {
+  transform: none;
+}
+
+/* ---- Letter reveal (hidden by default, animates in on hover) ---- */
+
+.cta-animated .cta-reveal {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.cta-animated .cta-reveal > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-15px);
+  transition:
+    transform 0.35s cubic-bezier(0.87, 0, 0.13, 1),
+    opacity 0.35s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.cta-animated .cta-reveal > span:nth-child(2n) {
+  transform: translateY(15px);
+}
+
+.cta-animated:hover .cta-reveal > span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cta-animated:disabled:hover .cta-reveal > span {
+  opacity: 0;
+}
+
+/* ============ Variants ============ */
+
+/* Light: sand bg, white overlay — for dark section backgrounds */
+.cta-animated.cta-var-light {
+  background-color: #E3CC9D;
+  color: #4E5426;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.cta-animated.cta-var-light .cta-face {
+  background-color: #fff;
+  color: #4E5426;
+}
+
+.cta-animated.cta-var-light:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* White: white bg, sand overlay — for colored section backgrounds */
+.cta-animated.cta-var-white {
+  background-color: #fff;
+  color: #4E5426;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.cta-animated.cta-var-white .cta-face {
+  background-color: #E3CC9D;
+  color: #4E5426;
+}
+
+.cta-animated.cta-var-white:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+}
