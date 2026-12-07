@@ -36,7 +36,7 @@ export default function ThankYouPage() {
         <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-4 sm:px-6 md:px-[80px] md:py-5">
           <Link href="/treatment">
             {SITE.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
+              // eslint-disable-next-line @next/
               <img alt={SITE.name} className="h-11 w-auto object-contain md:h-12" src={SITE.logo} />
             ) : (
               <span className="font-heading text-[20px] font-bold uppercase tracking-[0.18em] text-[#4E5426] md:text-[22px]">
