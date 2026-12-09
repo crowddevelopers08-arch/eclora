@@ -25,21 +25,21 @@ export default function DoctorSection() {
             <span className="grid h-6 w-6 place-items-center rounded-full text-white" style={{ backgroundColor: BRAND }}>
               <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden="true"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5V3Z" /></svg>
             </span>
-            About the Doctor
+            About the Aesthetician
           </div>
 
           <h2 className="order-2 mt-0 max-w-[680px] text-[28px] font-bold leading-[1.2] tracking-[-0.015em] sm:text-[34px] lg:order-none lg:mt-5 lg:text-4xl" style={{ color: INK }}>
-            Expert Care for Your Skin, Every Step of the Way
+            Personalised Care for Your Skin, Every Step of the Way
           </h2>
 
           <div className="order-4 mt-0 w-full max-w-[680px] rounded-[22px] border bg-[#FBFAF7] p-5 sm:p-7 lg:order-none lg:mt-7" style={{ borderColor: `${SAND}B3` }}>
-            <div className="mb-5 h-1.5 w-14 rounded-full" style={{ background: `linear-gradient(to right, ${BRAND}, ${SAND})` }} />
+
             <div className="space-y-4 text-[15px] leading-[1.8] text-[#5F6352] md:text-base">
-              <p>At Eclora Aesthetics, Gurgaon, <strong className="font-bold text-[#1E2115]">Dr. [Doctor&apos;s Name], [Medical Qualifications]</strong>, specialises in dermatology and aesthetic treatments with <strong className="font-bold text-[#1E2115]">[10]</strong> years of clinical experience.</p>
-              <p>With a patient-centric approach to Laser Hair Reduction, the doctor focuses on understanding individual skin types, hair growth patterns and treatment concerns before recommending a personalised treatment plan.</p>
-              <p>By combining clinical expertise with advanced laser technology, the focus remains on patient safety, treatment comfort and effective, long-term hair reduction.</p>
+              <p>At Eclora Aesthetics, Gurgaon, <strong className="font-bold text-[#1E2115]">Ms. Bhoomika Singh</strong> is a <strong className="font-bold text-[#1E2115]">Certified Aesthetician</strong> who supports clients with personalised aesthetic care.</p>
+              <p>With a patient-centric approach to Laser Hair Reduction, she focuses on understanding individual skin types, hair growth patterns and treatment concerns before recommending a suitable treatment plan.</p>
+              <p>By combining aesthetic expertise with advanced laser technology, the focus remains on treatment comfort and effective, long-term hair reduction.</p>
             </div>
-            <AnimatedCta href="#book" text="Meet Our Specialist" className="mt-8" />
+            <AnimatedCta href="#book" text="Meet Our Aesthetician" className="mt-8" />
           </div>
         </div>
       </div>
