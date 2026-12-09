@@ -6,7 +6,7 @@ import { treatmentNavLinks } from './navigation';
 
 export function Footer() {
   return (
-    <footer className="bg-[#333719]">
+    <footer className="bg-[#16270c]">
       <AnimateOnScroll
         animation="fade-up"
         className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-4 py-8 sm:grid-cols-2 sm:px-6 md:gap-10 md:px-[60px] lg:grid-cols-4"

@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-const BRAND = "#4E5426"
+const BRAND = "#16270c"
 const SAND = "#E3CC9D"
 const INK = "#1E2115"
 

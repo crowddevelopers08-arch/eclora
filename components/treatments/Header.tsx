@@ -17,7 +17,7 @@ export function Header() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={SITE.logo} alt={SITE.name} className="h-10 w-auto object-contain md:h-12" />
           ) : (
-            <span className="font-heading text-[19px] font-bold uppercase tracking-[0.18em] text-[#4E5426] md:text-[22px]">
+            <span className="font-heading text-[19px] font-bold uppercase tracking-[0.18em] text-[#16270c] md:text-[22px]">
               Eclora
             </span>
           )}
@@ -29,7 +29,7 @@ export function Header() {
             <a
               key={link.label}
               href={link.href}
-              className="font-body relative whitespace-nowrap py-1 text-[15px] font-semibold tracking-[0.04em] text-[#5F6352] transition-colors duration-200 hover:text-[#4E5426] xl:text-[16px]"
+              className="font-body relative whitespace-nowrap py-1 text-[15px] font-semibold tracking-[0.04em] text-[#5F6352] transition-colors duration-200 hover:text-[#16270c] xl:text-[16px]"
             >
               {link.label}
             </a>
@@ -47,7 +47,7 @@ export function Header() {
 
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-md bg-[#4E5426] text-white transition-colors hover:bg-[#3F451F] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-md bg-[#16270c] text-white transition-colors hover:bg-[#3F451F] lg:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
@@ -66,7 +66,7 @@ export function Header() {
               <a
                 key={link.label}
                 href={link.href}
-                className="font-body block rounded-lg px-3 py-2.5 text-[16px] font-semibold text-[#1E2115] transition-colors hover:bg-[#E3CC9D]/20 hover:text-[#4E5426]"
+                className="font-body block rounded-lg px-3 py-2.5 text-[16px] font-semibold text-[#1E2115] transition-colors hover:bg-[#E3CC9D]/20 hover:text-[#16270c]"
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}

@@ -39,7 +39,7 @@ export default function ThankYouPage() {
               // eslint-disable-next-line @next/
               <img alt={SITE.name} className="h-11 w-auto object-contain md:h-12" src={SITE.logo} />
             ) : (
-              <span className="font-heading text-[20px] font-bold uppercase tracking-[0.18em] text-[#4E5426] md:text-[22px]">
+              <span className="font-heading text-[20px] font-bold uppercase tracking-[0.18em] text-[#16270c] md:text-[22px]">
                 Eclora
               </span>
             )}
@@ -61,7 +61,7 @@ export default function ThankYouPage() {
           {/* Success icon */}
           <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-[#E3CC9D]/20 md:h-24 md:w-24">
             <span
-              className="material-symbols-outlined text-[46px] text-[#4E5426] md:text-[52px]"
+              className="material-symbols-outlined text-[46px] text-[#16270c] md:text-[52px]"
               style={{ fontVariationSettings: '"FILL" 1' }}
             >
               check_circle
@@ -71,20 +71,20 @@ export default function ThankYouPage() {
           <h1 className="font-heading text-[32px] font-bold tracking-[-0.01em] leading-[1.2] text-[#1E2115] sm:text-[40px] md:text-[46px]">
             You&rsquo;re All Set!
           </h1>
-          <p className="mt-3 font-label text-[15px] font-semibold uppercase tracking-[0.16em] text-[#4E5426]/70">
+          <p className="mt-3 font-label text-[15px] font-semibold uppercase tracking-[0.16em] text-[#16270c]/70">
             Consultation Request Received
           </p>
 
           <p className="mt-5 font-body text-[16px] leading-[1.85] text-[#5F6352]">
             Thank you for choosing{' '}
-            <span className="font-semibold text-[#4E5426]">{SITE.name}</span>. Our team will reach
+            <span className="font-semibold text-[#16270c]">{SITE.name}</span>. Our team will reach
             out to you shortly to confirm your consultation and understand your aesthetic goals
             better.
           </p>
 
           {/* What happens next */}
           <div className="mt-10 rounded-[1.25rem] border border-[#E3CC9D] bg-white p-6 text-left md:mt-12 md:p-8">
-            <h2 className="mb-5 font-heading text-[14px] font-bold uppercase tracking-[0.18em] text-[#4E5426]">
+            <h2 className="mb-5 font-heading text-[14px] font-bold uppercase tracking-[0.18em] text-[#16270c]">
               What Happens Next
             </h2>
             <ul className="space-y-5">
@@ -92,7 +92,7 @@ export default function ThankYouPage() {
                 <li key={title} className="flex items-start gap-4">
                   <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#E3CC9D]/20">
                     <span
-                      className="material-symbols-outlined text-[21px] text-[#4E5426]"
+                      className="material-symbols-outlined text-[21px] text-[#16270c]"
                       style={{ fontVariationSettings: '"FILL" 1' }}
                     >
                       {icon}
@@ -135,7 +135,7 @@ export default function ThankYouPage() {
 
           <p className="mt-10 font-body text-[16px] text-[#8A8D80]">
             Need immediate assistance?{' '}
-            <a href={`tel:${SITE.phone}`} className="font-semibold text-[#4E5426] hover:underline">
+            <a href={`tel:${SITE.phone}`} className="font-semibold text-[#16270c] hover:underline">
               Call us now
             </a>
           </p>

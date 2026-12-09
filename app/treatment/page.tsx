@@ -9,6 +9,7 @@ import FinalCtaSection from "@/components/treatments/final-cta-section";
 import FaqSection from "@/components/treatments/faq-section";
 import InfoBanner from "@/components/treatments/info-banner";
 import SpotlightSection from "@/components/treatments/spotlight-section";
+import PopularToursSection from "@/components/treatments/popular-tours-section";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
         <ServicesBar />
         <FeaturedSection />
         <BeforeAfterSection />
+        <PopularToursSection />
         <DoctorSection />
         <InfoBanner />
         {/* <SpotlightSection /> */}

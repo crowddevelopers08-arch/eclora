@@ -1,6 +1,6 @@
 import AnimatedCta from "./animated-cta"
 
-const BRAND = "#4E5426"
+const BRAND = "#16270c"
 const SAND = "#E3CC9D"
 
 export default function FinalCtaSection() {
@@ -12,7 +12,8 @@ export default function FinalCtaSection() {
             className="relative min-h-[310px] overflow-hidden rounded-[32px] px-7 py-10 sm:min-h-[260px] sm:px-10 md:px-14 md:py-12"
             style={{
               backgroundColor: BRAND,
-              backgroundImage: `linear-gradient(rgba(78, 84, 38, 0.88), rgba(78, 84, 38, 0.88)), url('/treatment/final.webp')`,
+              backgroundImage: `linear-gradient(rgba(22, 39, 12, 0.88), rgba(22, 39, 12, 0.88)), url('/treatment/final.webp')`,
+              // backgroundImage: `linear-gradient(rgba(78, 84, 38, 0.88), rgba(78, 84, 38, 0.88)), url('/treatment/final.webp')`,
               backgroundPosition: "center",
               backgroundSize: "cover",
             }}
@@ -39,13 +40,13 @@ export default function FinalCtaSection() {
 
           <div className="absolute bottom-0 left-1/2 hidden h-[210px] w-[170px] -translate-x-1/2 overflow-hidden rounded-[30px] border-[6px] border-white sm:block sm:bottom-auto sm:left-auto sm:right-0 sm:top-1/2 sm:h-[250px] sm:w-[220px] sm:translate-x-0 sm:-translate-y-1/2 md:h-[280px] md:w-[245px]">
             <img
-              src="/treatment/founder.webp"
+              src="/treatment/ban-1.webp"
               alt="Eclora Aesthetics specialist"
               className="h-full w-full object-cover object-center"
             />
           </div>
 
-          <div className="absolute bottom-[218px] left-1/2 z-10 hidden h-[92px] w-[92px] -translate-x-1/2 items-center justify-center rounded-full border-[8px] border-white text-center text-[11px] font-bold leading-snug text-white shadow-lg sm:flex sm:bottom-auto sm:left-auto sm:right-[164px] sm:top-1/2 sm:h-[108px] sm:w-[108px] sm:translate-x-0 sm:-translate-y-1/2 md:right-[184px]" style={{ backgroundColor: "#6C9D36" }}>
+          <div className="absolute bottom-[218px] left-1/2 z-10 hidden h-[92px] w-[92px] -translate-x-1/2 items-center justify-center rounded-full border-[8px] border-white text-center text-[11px] font-bold leading-snug text-white shadow-lg sm:flex sm:bottom-auto sm:left-auto sm:right-[164px] sm:top-1/2 sm:h-[108px] sm:w-[108px] sm:translate-x-0 sm:-translate-y-1/2 md:right-[184px]" style={{ backgroundColor: "#4E5426" }}>
             <span>Laser Hair<br />Reduction</span>
           </div>
         </div>

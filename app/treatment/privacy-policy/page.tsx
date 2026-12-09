@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img alt={SITE.name} className="h-10 w-auto object-contain sm:h-11 md:h-12" src={SITE.logo} />
             ) : (
-              <span className="font-heading text-[19px] font-bold uppercase tracking-[0.18em] text-[#4E5426] md:text-[22px]">
+              <span className="font-heading text-[19px] font-bold uppercase tracking-[0.18em] text-[#16270c] md:text-[22px]">
                 Eclora
               </span>
             )}
@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
       </header>
 
       {/* Hero band */}
-      <div className="bg-[#4E5426] px-4 py-8 sm:px-6 sm:py-10 md:px-[60px] md:py-14">
+      <div className="bg-[#16270c] px-4 py-8 sm:px-6 sm:py-10 md:px-[60px] md:py-14">
         <div className="mx-auto max-w-[800px]">
           <p className="mb-2 font-label text-[13px] font-semibold uppercase tracking-[0.2em] text-[#E3CC9D] sm:text-[14px]">
             Legal
@@ -197,13 +197,13 @@ export default function PrivacyPolicyPage() {
             <PolicySection title="13. Contact Us">
               <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out to us:</p>
               <div className="mt-3 overflow-hidden rounded-xl bg-white p-4 sm:p-5">
-                <p className="mb-1 font-body text-[16px] font-bold text-[#4E5426] sm:text-[16px]">{SITE.name}</p>
+                <p className="mb-1 font-body text-[16px] font-bold text-[#16270c] sm:text-[16px]">{SITE.name}</p>
                 <p className="font-body text-[15px] text-[#5F6352] sm:text-[16px]">{SITE.address}</p>
                 <div className="mt-2 flex flex-col gap-1.5">
-                  <a href={`tel:${SITE.phone}`} className="font-body text-[15px] font-semibold text-[#4E5426] hover:underline sm:text-[16px]">
+                  <a href={`tel:${SITE.phone}`} className="font-body text-[15px] font-semibold text-[#16270c] hover:underline sm:text-[16px]">
                     {SITE.phoneDisplay}
                   </a>
-                  <a href={`mailto:${SITE.email}`} className="break-all font-body text-[15px] font-semibold text-[#4E5426] hover:underline sm:text-[16px]">
+                  <a href={`mailto:${SITE.email}`} className="break-all font-body text-[15px] font-semibold text-[#16270c] hover:underline sm:text-[16px]">
                     {SITE.email}
                   </a>
                 </div>
@@ -216,7 +216,7 @@ export default function PrivacyPolicyPage() {
           <div className="mt-10 border-t border-[#E3CC9D] pt-7 sm:mt-12 md:mt-14">
             <Link
               href="/treatment"
-              className="inline-flex items-center gap-2 font-body text-[15px] font-semibold text-[#4E5426] hover:underline sm:text-[16px]"
+              className="inline-flex items-center gap-2 font-body text-[15px] font-semibold text-[#16270c] hover:underline sm:text-[16px]"
             >
               <span className="material-symbols-outlined text-[17px]">arrow_back</span>
               Back to Home
@@ -240,10 +240,10 @@ export default function PrivacyPolicyPage() {
 function PolicySection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-[#E3CC9D] bg-white p-4 shadow-sm sm:p-5 md:p-6">
-      <h2 className="mb-3 font-heading text-[16px] font-bold leading-[1.3] text-[#4E5426] sm:text-[17px] md:mb-4 md:text-[19px]">
+      <h2 className="mb-3 font-heading text-[16px] font-bold leading-[1.3] text-[#16270c] sm:text-[17px] md:mb-4 md:text-[19px]">
         {title}
       </h2>
-      <div className="space-y-2.5 break-words font-body text-[15px] leading-[1.85] text-[#5F6352] sm:text-[16px] md:text-[16px] [&_a]:break-all [&_a]:font-semibold [&_a]:text-[#4E5426] [&_a]:hover:underline [&_strong]:font-semibold [&_strong]:text-[#1E2115] [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-4 [&_ul]:marker:text-[#4E5426]/70 sm:[&_ul]:space-y-2 sm:[&_ul]:pl-5">
+      <div className="space-y-2.5 break-words font-body text-[15px] leading-[1.85] text-[#5F6352] sm:text-[16px] md:text-[16px] [&_a]:break-all [&_a]:font-semibold [&_a]:text-[#16270c] [&_a]:hover:underline [&_strong]:font-semibold [&_strong]:text-[#1E2115] [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-4 [&_ul]:marker:text-[#16270c]/70 sm:[&_ul]:space-y-2 sm:[&_ul]:pl-5">
         {children}
       </div>
     </div>

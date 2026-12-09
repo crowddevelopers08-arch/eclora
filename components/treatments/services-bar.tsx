@@ -4,7 +4,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import "./services-bar.css"
 
-const BRAND = "#4E5426"
+const BRAND = "#16270c"
 const SAND = "#E3CC9D"
 
 const concerns = [
@@ -58,7 +58,7 @@ export default function ServicesBar() {
     <section
       id="book"
       className="w-full scroll-mt-[92px] border-b border-t"
-      style={{ borderColor: `${SAND}66`, background: `${SAND}18` }}
+      style={{ borderColor: `${SAND}66`, background: "#FFFFFF" }}
     >
       <div className="mx-auto max-w-[1100px] px-4 py-6 md:py-8">
         <div className="mb-4 text-center">
@@ -83,7 +83,7 @@ export default function ServicesBar() {
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-lg border bg-white px-5 py-3.5 text-[15px] outline-none transition-colors focus:border-[#4E5426] md:flex-1"
+                className="w-full rounded-lg border bg-white px-5 py-3.5 text-[15px] outline-none transition-colors focus:border-[#16270c] md:flex-1"
                 style={{ borderColor: `${SAND}` }}
               />
               <input
@@ -92,7 +92,7 @@ export default function ServicesBar() {
                 required
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full rounded-lg border bg-white px-5 py-3.5 text-[15px] outline-none transition-colors focus:border-[#4E5426] md:flex-1"
+                className="w-full rounded-lg border bg-white px-5 py-3.5 text-[15px] outline-none transition-colors focus:border-[#16270c] md:flex-1"
                 style={{ borderColor: `${SAND}` }}
               />
               <div className="relative w-full md:flex-1">
@@ -100,7 +100,7 @@ export default function ServicesBar() {
                   required
                   value={form.concern}
                   onChange={(e) => setForm({ ...form, concern: e.target.value })}
-                  className="w-full appearance-none rounded-lg border bg-white px-5 py-3.5 pr-12 text-[15px] outline-none transition-colors focus:border-[#4E5426]"
+                  className="w-full appearance-none rounded-lg border bg-white px-5 py-3.5 pr-12 text-[15px] outline-none transition-colors focus:border-[#16270c]"
                   style={{ borderColor: `${SAND}`, color: form.concern ? "#1E2115" : "#9ca3af" }}
                 >
                   <option value="" disabled>Select Concern</option>
@@ -109,7 +109,7 @@ export default function ServicesBar() {
                   ))}
                 </select>
                 <span
-                  className="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#4E5426]"
+                  className="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[20px] text-[#16270c]"
                   aria-hidden="true"
                 >
                   keyboard_arrow_down

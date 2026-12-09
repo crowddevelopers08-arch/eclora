@@ -1,7 +1,7 @@
 import { cld } from "@/lib/site"
 import AnimatedCta from "./animated-cta"
 
-const BRAND = "#4E5426"
+const BRAND = "#16270c"
 const SAND = "#E3CC9D"
 const INK = "#1E2115"
 
@@ -29,24 +29,56 @@ export default function BeforeAfterSection() {
           </h2>
         </div>
 
-        <div className="mx-auto grid max-w-[900px] gap-5 sm:grid-cols-2 md:gap-6">
-          {transformations.map((item) => (
-            <article key={item.treatment}>
-              <div className="overflow-hidden rounded-[24px] border bg-white p-2 shadow-sm" style={{ borderColor: `${SAND}B3` }}>
-                <img
-                  src={item.image}
-                  alt={`${item.treatment} before and after result`}
-                  className="aspect-square w-full rounded-[18px] object-cover"
-                />
+        <div className="mx-auto max-w-[1280px] overflow-hidden py-2">
+          <div className="before-after-track">
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy === 1 ? true : undefined} className="before-after-group">
+                {transformations.map((item) => (
+                  <article key={`${copy}-${item.treatment}`} className="w-[min(78vw,430px)] shrink-0 sm:w-[430px]">
+                    <div className="overflow-hidden rounded-[24px] border bg-white p-2 shadow-sm" style={{ borderColor: `${SAND}B3` }}>
+                      <img
+                        src={item.image}
+                        alt={`${item.treatment} before and after result`}
+                        className="aspect-square w-full rounded-[18px] object-cover"
+                      />
+                    </div>
+                    <h3 className="mt-3 text-center text-lg font-bold" style={{ color: INK }}>{item.treatment}</h3>
+                  </article>
+                ))}
               </div>
-              <h3 className="mt-3 text-center text-lg font-bold" style={{ color: INK }}>{item.treatment}</h3>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
         <div className="mt-6 flex justify-center">
           <AnimatedCta href="#book" text="Take the First Step Towards Smoother Skin" showArrow={false} />
         </div>
       </div>
+      <style>{`
+        .before-after-track {
+          display: flex;
+          width: max-content;
+          animation: before-after-scroll 30s linear infinite;
+          will-change: transform;
+        }
+
+        .before-after-group {
+          display: flex;
+          gap: 1.5rem;
+          padding-right: 1.5rem;
+        }
+
+        .before-after-track:hover {
+          animation-play-state: paused;
+        }
+
+        @keyframes before-after-scroll {
+          to { transform: translateX(-50%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .before-after-track { animation: none; }
+        }
+      `}</style>
     </section>
   )
 }

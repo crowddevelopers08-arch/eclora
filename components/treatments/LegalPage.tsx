@@ -40,7 +40,7 @@ export function LegalPage({
         </div>
       </header>
 
-      <div className="bg-[#4E5426] px-4 py-8 sm:px-6 sm:py-10 md:px-[60px] md:py-14">
+      <div className="bg-[#16270c] px-4 py-8 sm:px-6 sm:py-10 md:px-[60px] md:py-14">
         <div className="mx-auto max-w-[800px]">
           <p className="mb-2 font-label text-[13px] font-semibold uppercase tracking-[0.2em] text-[#E3CC9D] sm:text-[14px]">
             Legal
@@ -63,7 +63,7 @@ export function LegalPage({
           <div className="space-y-6 sm:space-y-8 md:space-y-10">{children}</div>
 
           <div className="mt-10 flex justify-center border-t border-[#E3CC9D] pt-7 sm:mt-12 md:mt-14">
-            <LegalLinks className="text-[#4E5426]/70 hover:text-[#4E5426]" />
+            <LegalLinks className="text-[#16270c]/70 hover:text-[#16270c]" />
           </div>
         </div>
       </section>
@@ -97,10 +97,10 @@ export function LegalLinks({ className = '' }: { className?: string }) {
 export function PolicySection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-[#E3CC9D] bg-white p-4 shadow-sm sm:p-5 md:p-6">
-      <h2 className="mb-3 font-heading text-[16px] font-bold leading-[1.3] text-[#4E5426] sm:text-[17px] md:mb-4 md:text-[19px]">
+      <h2 className="mb-3 font-heading text-[16px] font-bold leading-[1.3] text-[#16270c] sm:text-[17px] md:mb-4 md:text-[19px]">
         {title}
       </h2>
-      <div className="space-y-2.5 break-words font-body text-[15px] leading-[1.85] text-[#5F6352] sm:text-[16px] [&_a]:break-all [&_a]:font-semibold [&_a]:text-[#4E5426] [&_a]:hover:underline [&_strong]:font-semibold [&_strong]:text-[#1E2115] [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-4 [&_ul]:marker:text-[#4E5426]/70 sm:[&_ul]:space-y-2 sm:[&_ul]:pl-5">
+      <div className="space-y-2.5 break-words font-body text-[15px] leading-[1.85] text-[#5F6352] sm:text-[16px] [&_a]:break-all [&_a]:font-semibold [&_a]:text-[#16270c] [&_a]:hover:underline [&_strong]:font-semibold [&_strong]:text-[#1E2115] [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-4 [&_ul]:marker:text-[#16270c]/70 sm:[&_ul]:space-y-2 sm:[&_ul]:pl-5">
         {children}
       </div>
     </div>
@@ -111,7 +111,7 @@ export function PolicySection({ title, children }: { title: string; children: Re
 export function ContactCard() {
   return (
     <div className="mt-3 overflow-hidden rounded-xl bg-white">
-      <p className="mb-1 font-body text-[16px] font-bold text-[#4E5426]">{SITE.name}</p>
+      <p className="mb-1 font-body text-[16px] font-bold text-[#16270c]">{SITE.name}</p>
       <p className="font-body text-[15px] text-[#5F6352] sm:text-[16px]">{SITE.address}</p>
       <div className="mt-2 flex flex-col gap-1.5">
         <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>

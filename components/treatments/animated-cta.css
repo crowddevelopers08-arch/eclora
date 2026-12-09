@@ -30,7 +30,7 @@
 
   /* Primary: sand bg revealed on hover, green face by default */
   background-color: #E3CC9D;
-  color: #4E5426;
+  color: #16270c;
   box-shadow: 0 8px 20px rgba(78, 84, 38, 0.22);
 }
 
@@ -60,7 +60,7 @@
   gap: 8px;
   font-weight: 700;
   transition: transform 0.4s cubic-bezier(0.87, 0, 0.13, 1);
-  background-color: #4E5426;
+  background-color: #16270c;
   color: #fff;
 }
 
@@ -107,13 +107,13 @@
 /* Light: sand bg, white overlay — for dark section backgrounds */
 .cta-animated.cta-var-light {
   background-color: #E3CC9D;
-  color: #4E5426;
+  color: #16270c;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
 .cta-animated.cta-var-light .cta-face {
   background-color: #fff;
-  color: #4E5426;
+  color: #16270c;
 }
 
 .cta-animated.cta-var-light:hover {
@@ -123,13 +123,13 @@
 /* White: white bg, sand overlay — for colored section backgrounds */
 .cta-animated.cta-var-white {
   background-color: #fff;
-  color: #4E5426;
+  color: #16270c;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 .cta-animated.cta-var-white .cta-face {
   background-color: #E3CC9D;
-  color: #4E5426;
+  color: #16270c;
 }
 
 .cta-animated.cta-var-white:hover {

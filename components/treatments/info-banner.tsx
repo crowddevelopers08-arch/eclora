@@ -1,6 +1,6 @@
 import AnimatedCta from "./animated-cta"
 
-const BRAND = "#4E5426"
+const BRAND = "#16270c"
 const SAND = "#E3CC9D"
 
 export default function InfoBanner() {

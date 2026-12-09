@@ -2,7 +2,7 @@
   --primary: #e3cc9d;
   --radius: 999px;
   align-items: center;
-  background: #4e5426;
+  background: #16270c;
   border: 0;
   border-radius: var(--radius);
   color: #fff;
@@ -24,7 +24,7 @@
 .services-submit:disabled:hover { transform: none; }
 
 .services-submit::after {
-  background: #4e5426;
+  background: #16270c;
   border: 2.5px solid transparent;
   border-radius: var(--radius);
   content: "";
