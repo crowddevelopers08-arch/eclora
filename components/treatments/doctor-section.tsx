@@ -6,11 +6,11 @@ const INK = "#1E2115"
 
 export default function DoctorSection() {
   return (
-    <section id="doctor" className="relative scroll-mt-[92px] overflow-hidden bg-[#FBFAF7] px-4 py-12 md:py-16">
+    <section id="doctor" className="relative scroll-mt-[92px] overflow-hidden bg-[#FBFAF7] px-4 pb-4 pt-12 md:py-16">
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-40 h-[31rem] w-[31rem] rounded-full border-[36px] border-[#E3CC9D]/35" />
       <div aria-hidden="true" className="pointer-events-none absolute left-[9%] top-20 h-24 w-24 rotate-45 rounded-[24px] border border-[#16270c]/15" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 h-[32rem] w-[32rem] rounded-full bg-[#16270c]" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-14 right-[10%] h-32 w-32 rounded-full border-[22px] border-[#E3CC9D]/50" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 hidden h-[32rem] w-[32rem] rounded-full bg-[#16270c] md:block" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-14 right-[10%] hidden h-32 w-32 rounded-full border-[22px] border-[#E3CC9D]/50 md:block" />
 
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-y-7 lg:grid-cols-[0.82fr_1.18fr] lg:gap-x-16 lg:gap-y-0">
         <div className="relative order-3 mx-auto mt-2 h-[430px] w-full max-w-[430px] sm:h-[520px] lg:order-none lg:mt-0 lg:h-[570px] lg:max-w-none">
