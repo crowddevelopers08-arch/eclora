@@ -33,8 +33,8 @@ export default function BeforeAfterSection() {
           <div className="before-after-track">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1 ? true : undefined} className="before-after-group">
-                {transformations.map((item) => (
-                  <article key={`${copy}-${item.treatment}`} className="w-[min(78vw,430px)] shrink-0 sm:w-[430px]">
+                {Array.from({ length: 4 }, () => transformations).flat().map((item, i) => (
+                  <article key={`${copy}-${i}`} className="w-[min(78vw,430px)] shrink-0 sm:w-[430px]">
                     <div className="overflow-hidden rounded-[24px] border bg-white p-2 shadow-sm" style={{ borderColor: `${SAND}B3` }}>
                       <img
                         src={item.image}

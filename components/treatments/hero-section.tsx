@@ -78,7 +78,7 @@ export default function CareHero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3 max-lg:contents lg:mt-5">
             <a
-              href="#contact"
+              href="#book"
               className="order-7 justify-self-center lg:order-none flex h-[54px] max-w-full items-center justify-between gap-3 rounded-full bg-[#16270c] pl-5 pr-[7px] text-[14px] min-[380px]:gap-5 min-[380px]:pl-7 min-[380px]:text-[15px] font-bold text-white transition hover:bg-[#3F451F] lg:h-12"
             >
               <span className="min-[380px]:whitespace-nowrap">Schedule Your Visit</span>
