@@ -35,9 +35,9 @@ export const SITE = {
   name: 'Eclora Aesthetics',
   tagline: 'Advanced Skin, Hair & Body Treatments',
 
-  phone: '+918291643775',
-  phoneDisplay: '+91 82916 43775',
-  whatsapp: '918291643775',
+  phone: '+91 98187 99504',
+  phoneDisplay: '+91 98187 99504',
+  whatsapp: '91 98187 99504',
   email: 'contact@ecloraaesthetics.com',
   address: '842B, C Block, Sushant Lok Phase-1, Gurugram, Haryana',
   hours: 'Mon–Sun, 10:00 AM – 8:00 PM',

@@ -53,7 +53,7 @@ export default function CareHero() {
             Give Your Skin a Break from Frequent <span className="relative inline-block pb-2 text-[#16270c]">Shaving &amp; Waxing<svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-2 w-full overflow-visible"><path d="M1 4c12-4 20 4 32 0s20-4 32 0 20 4 34 0" fill="none" stroke="#E3CC9D" strokeWidth="3" strokeLinecap="round" /></svg></span>
           </h1>
           <p className="order-6 mt-4 max-w-[560px] max-lg:mt-0 text-[16px] font-bold leading-[1.65] text-[#1E2115] sm:text-[18px] lg:mt-3 lg:text-[16px]">
-            Experience smoother skin and long-term hair reduction with advanced Laser Hair Reduction at Eclora Aesthetics, Gurgaon.
+            Experience smoother skin and long-term hair reduction with precision Diode 4-wavelength laser technology at Eclora Aesthetics, Gurgaon.
           </p>
           <p className="order-6 mt-3 max-w-[560px] max-lg:-mt-2 text-[16px] leading-[1.65] text-[#5F6352] sm:text-[18px] lg:mt-2 lg:text-[16px]">
             Discover a personalised approach designed for lasting smoothness and comfort.
@@ -104,15 +104,16 @@ export default function CareHero() {
               alt="Laser hair reduction care at Eclora Aesthetics, Gurgaon"
               fill
               priority
-              sizes="(min-width:500px) 22vw, 54vw"
+              quality={90}
+              sizes="(min-width:1024px) 30vw, 50vw"
               className="object-cover object-top"
             />
           </div>
           <div className="relative overflow-hidden rounded-[16px]">
-            <Image src="/treatment/faq-1.webp" alt="Eclora Aesthetics clinic in Gurgaon" fill priority sizes="(min-width:1024px) 23vw, 48vw" className="object-cover" />
+            <Image src="/treatment/images.jpg" alt="Eclora Aesthetics clinic in Gurgaon" fill priority unoptimized sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
           </div>
           <div className="relative overflow-hidden rounded-[16px]">
-            <Image src="/treatment/faq-2.webp" alt="Laser hair reduction treatment at Eclora Aesthetics" fill priority sizes="(min-width:1024px) 23vw, 48vw" className="object-cover" />
+            <Image src="/treatment/images-1.jpg" alt="Laser hair reduction treatment at Eclora Aesthetics" fill priority unoptimized sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
           </div>
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-[#16270c] via-[#7A7F49] to-[#E3CC9D]" />
         </div>
