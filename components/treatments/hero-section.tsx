@@ -110,10 +110,10 @@ export default function CareHero() {
             />
           </div>
           <div className="relative overflow-hidden rounded-[16px]">
-            <Image src="/treatment/DSC06752.JPG" alt="Eclora Aesthetics clinic in Gurgaon" fill priority unoptimized sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
+            <Image src="/treatment/DSC06687.JPG" alt="Eclora Aesthetics clinic in Gurgaon" fill priority unoptimized sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
           </div>
           <div className="relative overflow-hidden rounded-[16px]">
-            <Image src="/treatment/DSC06954.JPG" alt="Laser hair reduction treatment at Eclora Aesthetics" fill priority unoptimized sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
+            <Image src="/treatment/DSC06693.JPG" alt="Laser hair reduction treatment at Eclora Aesthetics" fill priority unoptimized sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
           </div>
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-[#16270c] via-[#7A7F49] to-[#E3CC9D]" />
         </div>
